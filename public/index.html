@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advisor Assistant — Northern University Nowshera</title>
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/enhance.css">
+</head>
+<body>
+
+<div class="bg-circle bg-c1"></div>
+<div class="bg-circle bg-c2"></div>
+<div class="bg-circle bg-c3"></div>
+
+<div class="login-container">
+
+  <div class="login-header">
+    <div class="logo-ring">AA</div>
+    <h1>Advisor Assistant</h1>
+    <p>Northern University, Nowshera</p>
+  </div>
+
+  <div class="login-card">
+
+    <div id="section-login">
+      <p class="card-title">Welcome Back</p>
+      <p class="card-sub">Sign in to your portal</p>
+
+      <div class="role-hint">
+        <span class="role-pill pill-admin">Admin</span>
+        <span class="role-pill pill-advisor">Advisor</span>
+        <span class="role-pill pill-teacher">Teacher</span>
+        <span class="role-pill pill-student">Student</span>
+        <span class="role-pill pill-parent">Parent</span>
+      </div>
+
+      <div id="login-error" class="error-box"></div>
+
+      <form id="login-form" autocomplete="on" onsubmit="event.preventDefault(); doLogin();">
+
+      <div class="field">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <input type="email" id="inp-email" name="email" class="form-input" placeholder="email@example.com" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <input type="password" id="inp-pass" name="password" class="form-input" placeholder="Enter password" autocomplete="current-password" required>
+          <span class="eye-btn" onclick="togglePwd()">
+            <svg id="eye-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <button id="btn-login" type="submit" class="btn-login">Login</button>
+
+      </form>
+    </div>
+
+  </div>
+
+  <div class="login-footer">
+    <span>Advisor Assistant v29 · Northern University Nowshera · 2026</span>
+  </div>
+
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>

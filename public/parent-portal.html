@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Portal — Advisor Assistant</title>
+<link rel="stylesheet" href="css/parent-portal.css">
+<link rel="stylesheet" href="css/enhance.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-profile">
+    <div class="sb-avatar" id="sb-av">P</div>
+    <div class="sb-name" id="sb-name">Parent</div>
+    <div class="sb-role">Parent Portal</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-item active" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </div>
+    <div class="nav-item" onclick="showScreen('meetings')">
+      <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Meeting Schedule
+    </div>
+    <div class="nav-item" onclick="showScreen('complaints')">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Submit Complaint
+    </div>
+  </nav>
+  <div class="sb-logout">
+    <button class="logout-btn" onclick="doLogout()">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar-title" id="topbar-title">Home</span>
+    </div>
+    <div class="topbar-right">
+      <div class="t-av" id="t-av">P</div>
+      <span class="t-uname" id="t-uname">Parent</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- HOME -->
+    <div id="screen-home" class="screen active">
+      <div class="profile-box">
+        <div class="profile-av-lg" id="profile-av">P</div>
+        <div class="profile-info">
+          <h3 id="p-name">Loading...</h3>
+          <p id="p-cnic">CNIC: —</p>
+          <div class="profile-badges" id="p-children-badges"></div>
+        </div>
+      </div>
+
+      <div class="section-label">Overview Matrix</div>
+      <div class="matrix-row">
+        <div class="matrix-card">
+          <div class="matrix-icon red"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+          <div class="matrix-num" id="mx-unread">0</div>
+          <div class="matrix-lbl">Unread</div>
+        </div>
+        <div class="matrix-card">
+          <div class="matrix-icon blue"><svg viewBox="0 0 24 24" stroke-width="2"><path d="M6 2h12M6 22h12M6 2c0 5 12 5 12 10s-12 5-12 10M18 2c0 5-12 5-12 10s12 5 12 10"/></svg></div>
+          <div class="matrix-num" id="mx-pending">0</div>
+          <div class="matrix-lbl">Pending</div>
+        </div>
+        <div class="matrix-card">
+          <div class="matrix-icon green"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg></div>
+          <div class="matrix-num" id="mx-approved">0</div>
+          <div class="matrix-lbl">Approved</div>
+        </div>
+      </div>
+
+      <div class="feed-hdr">
+        <h3>My Updates</h3>
+        <span class="rc" id="feed-count">0 Total</span>
+      </div>
+      <div id="feed-list"><p class="no-data" style="text-align:center;">Loading...</p></div>
+    </div>
+
+    <!-- CHILDREN (kept as data source, no longer in nav) -->
+    <div id="screen-children" class="screen" style="display:none;">
+      <div class="tcard">
+        <div class="tcard-hdr"><h3>My Children</h3><span class="rc" id="cnt-children">0</span></div>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Name</th><th>Reg No</th><th>Advisor</th></tr></thead>
+            <tbody id="tbl-children"><tr><td colspan="4" class="no-data">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEETINGS -->
+    <div id="screen-meetings" class="screen">
+      <div id="meet-step1">
+      <div class="ms-card">
+        <div class="ms-field">
+          <div class="ms-label">Regarding Child</div>
+          <div class="ms-pick-row" onclick="document.getElementById('ms-child-input').focus()">
+            <div class="ms-pick-left">
+              <div class="ms-pick-icon green"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0114 0"/><circle cx="19" cy="9" r="2.5"/></svg></div>
+              <span class="ms-pick-value placeholder" id="ms-child-display">Select Child</span>
+            </div>
+            <div class="ms-chevron"><svg viewBox="0 0 24 24" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <select id="ms-child-input" class="ms-hidden-input" onchange="updateMsChild()"></select>
+          </div>
+        </div>
+        <div class="ms-field">
+          <div class="ms-label">Meeting Agenda Discourse</div>
+          <textarea class="ms-textarea" id="ms-agenda" placeholder="Type out meeting objective briefs..."></textarea>
+        </div>
+        <div class="ms-field">
+          <div class="ms-label">Meeting Date</div>
+          <div class="ms-pick-row" onclick="var i=document.getElementById('ms-date-input'); i.showPicker ? i.showPicker() : i.focus();">
+            <div class="ms-pick-left">
+              <div class="ms-pick-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <span class="ms-pick-value placeholder" id="ms-date-display">Select Target Date Window</span>
+            </div>
+            <div class="ms-chevron"><svg viewBox="0 0 24 24" stroke-width="2" fill="none"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <input type="date" id="ms-date-input" class="ms-hidden-input" onchange="updateMsDate()">
+          </div>
+        </div>
+        <div class="ms-row-2">
+          <div class="ms-field">
+            <div class="ms-label">Start Time</div>
+            <div class="ms-pick-row" onclick="var i=document.getElementById('ms-time-input'); i.showPicker ? i.showPicker() : i.focus();">
+              <div class="ms-pick-left">
+                <div class="ms-pick-icon orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <span class="ms-pick-value placeholder" id="ms-time-display">Select</span>
+              </div>
+              <input type="time" id="ms-time-input" class="ms-hidden-input" onchange="updateMsTime()">
+            </div>
+          </div>
+          <div class="ms-field">
+            <div class="ms-label">Slot Buffer</div>
+            <div class="ms-pick-row" style="cursor:default;">
+              <div class="ms-pick-left">
+                <div class="ms-pick-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></div>
+                <span class="ms-pick-value">15 Mins Step</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="ms-submit-btn" id="ms-submit-btn" onclick="goToMeetingRecipients()">
+        Schedule Meeting
+        <svg viewBox="0 0 24 24" stroke-width="2.5" fill="none"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="tcard">
+        <div class="tcard-hdr">
+          <h3>Meeting Requests</h3>
+          <span class="rc" id="cnt-meetings">0</span>
+        </div>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Description</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="tbl-meetings"><tr><td colspan="6" class="no-data">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+
+      <!-- Step 2: choose who the meeting goes to (Complaint jaisa hi pattern) -->
+      <div id="meet-step2" style="display:none;">
+        <div class="rec-page">
+          <button class="rec-back-btn" onclick="backToMeetingForm()">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <h2 class="rec-heading">Select Meeting Recipient</h2>
+
+          <!-- Sirf Advisor - Parent sirf apne bache ke Advisor se hi meeting kar sakta hai -->
+          <div class="rec-tabs" style="grid-template-columns:1fr;">
+            <button class="rec-tab active" id="mrectab-Advisor">Advisor</button>
+          </div>
+
+          <div class="rec-list" id="mrec-list-container">
+            <p style="padding:20px;color:#b0b8cc;text-align:center;">Loading...</p>
+          </div>
+
+          <button class="rec-schedule-btn" onclick="submitMeetingFromRecipients()">
+            Schedule Meeting (<span id="mrec-selected-count">0</span>)
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEETING DOSSIER MODAL -->
+    <div id="md-overlay" class="md-overlay" onclick="if(event.target===this) closeMd()">
+      <div class="md-modal">
+        <div class="md-header">
+          <div class="md-close" onclick="closeMd()"><svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          <div class="md-status-chip" id="md-status-chip">● PENDING</div>
+          <div class="md-title">Meeting Dossier</div>
+          <div class="md-subtitle" id="md-subtitle">—</div>
+        </div>
+        <div class="md-body">
+          <div class="md-section-label" id="md-section-label">Meeting Requested By (Advisor)</div>
+          <div class="md-advisor-card">
+            <div class="md-advisor-av" id="md-av">A</div>
+            <div>
+              <div class="md-advisor-name" id="md-advisor-name">—</div>
+              <div class="md-advisor-role" id="md-advisor-role">—</div>
+              <div class="md-advisor-role" id="md-advisor-section">—</div>
+            </div>
+          </div>
+
+          <div class="md-section-label">Meeting Details</div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon blue"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+            <div><div class="md-detail-label">Description</div><div class="md-detail-value" id="md-desc">—</div></div>
+          </div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon blue"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div><div class="md-detail-label">Meeting Date</div><div class="md-detail-value" id="md-date">—</div></div>
+          </div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><div class="md-detail-label">Start Time</div><div class="md-detail-value" id="md-time">—</div></div>
+          </div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><div class="md-detail-label">Slot Duration</div><div class="md-detail-value" id="md-slot">—</div></div>
+          </div>
+
+          <div id="md-decision-area">
+            <div class="md-decision-label">Your Decision &amp; Reply</div>
+            <div class="md-decision-row">
+              <div class="md-decision-btn accept" id="md-btn-accept" onclick="mdSelect('Approved')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg> Accept
+              </div>
+              <div class="md-decision-btn reject" id="md-btn-reject" onclick="mdSelect('Rejected')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Reject
+              </div>
+            </div>
+            <div class="md-remarks-label">Add Remarks (Optional)</div>
+            <textarea class="md-remarks" id="md-remarks" placeholder="Type your comment or reason"></textarea>
+            <button class="md-submit-btn" id="md-submit-btn" onclick="submitMdDecision()">
+              <svg viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit Decision
+            </button>
+          </div>
+          <div id="md-already-area" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLAINT DOSSIER MODAL -->
+    <div id="cd-overlay" class="md-overlay" onclick="if(event.target===this) closeCd()">
+      <div class="md-modal">
+        <div class="md-header">
+          <div class="md-close" onclick="closeCd()"><svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          <div class="md-title">Complaint Dossier</div>
+          <div class="md-subtitle" id="cd-subtitle">—</div>
+        </div>
+        <div class="md-body">
+          <div class="md-section-label" id="cd-section-label">Filed By (Advisor)</div>
+          <div class="md-advisor-card">
+            <div class="md-advisor-av" id="cd-av">A</div>
+            <div>
+              <div class="md-advisor-name" id="cd-advisor-name">—</div>
+              <div class="md-advisor-role" id="cd-advisor-role">—</div>
+              <div class="md-advisor-role" id="cd-advisor-section">—</div>
+            </div>
+          </div>
+
+          <div class="md-section-label">Complaint Details</div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon blue"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+            <div><div class="md-detail-label">Category</div><div class="md-detail-value" id="cd-category">—</div></div>
+          </div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon purple"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <div><div class="md-detail-label">Description</div><div class="md-detail-value" id="cd-desc">—</div></div>
+          </div>
+          <div class="md-detail-row">
+            <div class="md-detail-icon green"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div><div class="md-detail-label">Date</div><div class="md-detail-value" id="cd-date">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLAINTS -->
+    <div id="screen-complaints" class="screen">
+      <div id="comp-step1">
+        <div class="cp-page">
+          <h2 class="cp-heading">Submit your Complaint</h2>
+          <p class="cp-sub">Raise a concern directly with your child's advisor or teacher.</p>
+
+          <div class="cp-card">
+            <!-- Regarding Child -->
+            <div class="cp-field">
+              <div class="cp-field-label">Regarding Child</div>
+              <div class="cp-select-wrap">
+                <div class="cp-select-left">
+                  <div class="cp-select-icon green"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0114 0"/><circle cx="19" cy="9" r="2.5"/></svg></div>
+                  <div class="cp-select-value placeholder" id="cf-child-display">Select Child</div>
+                </div>
+                <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                <select id="cf-child" class="cp-native-select" onchange="updateCfChildDisplay()"></select>
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div class="cp-field">
+              <div class="cp-field-label">Incident Classification</div>
+              <div class="cp-select-wrap">
+                <div class="cp-select-left">
+                  <div class="cp-select-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                  <div class="cp-select-value" id="cp-cat-display">Academic</div>
+                </div>
+                <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                <select id="comp-category" class="cp-native-select" onchange="updateCatDisplay()">
+                  <option value="Academic" selected>Academic</option>
+                  <option value="Administrative">Administrative</option>
+                  <option value="Behavior">Behavior</option>
+                  <option value="Fee">Fee</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="cp-field">
+              <div class="cp-field-label">Detailed Narrative Description</div>
+              <textarea id="comp-desc" class="cp-textarea" placeholder="State facts regarding your concern..."></textarea>
+            </div>
+
+            <!-- Date -->
+            <div class="cp-date-row" onclick="var i=document.getElementById('comp-date'); i.showPicker ? i.showPicker() : i.click();">
+              <div class="cp-date-left">
+                <div class="cp-date-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <div class="cp-date-value" id="cp-date-display">Choose Timeline Frame</div>
+              </div>
+              <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+              <input type="date" id="comp-date" class="cp-hidden-date" onchange="updateCpDate()">
+            </div>
+          </div>
+
+          <button class="cp-submit-btn" onclick="goToComplaintRecipients()">
+            Submit Complaint
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <!-- History table -->
+          <div class="tcard" style="margin-top:20px;">
+            <div class="tcard-hdr">
+              <h3>Received Complaints</h3>
+              <span class="rc" id="cnt-complaints">0</span>
+            </div>
+            <div class="twrap">
+              <table class="tbl">
+                <thead><tr><th>#</th><th>Category</th><th>Description</th><th>Date</th><th>Action</th></tr></thead>
+                <tbody id="tbl-complaints"><tr><td colspan="5" class="no-data">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: choose who the complaint goes to -->
+      <div id="comp-step2" style="display:none;">
+        <div class="rec-page">
+          <button class="rec-back-btn" onclick="backToComplaintForm()">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <h2 class="rec-heading">Select Complaint Recipient</h2>
+
+          <!-- Sirf Advisor - Parent sirf apne bache ke Advisor se hi complaint kar sakta hai -->
+          <div class="rec-tabs" style="grid-template-columns:1fr;">
+            <button class="rec-tab active" id="crectab-Advisor">Advisor</button>
+          </div>
+
+          <div class="rec-list" id="crec-list-container">
+            <p style="padding:20px;color:#b0b8cc;text-align:center;">Loading...</p>
+          </div>
+
+          <button class="rec-schedule-btn" onclick="submitComplaintFromRecipients()">
+            Send Complaint (<span id="crec-selected-count">0</span>)
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="screen-results" class="screen">
+      <div class="child-tabs" id="results-child-tabs"></div>
+      <div class="tcard">
+        <div class="tcard-hdr"><h3>Academic Results</h3><span class="rc" id="cnt-results">0</span></div>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>Course</th><th>Section</th><th>Program</th><th>Grade</th></tr></thead>
+            <tbody id="tbl-results"><tr><td colspan="4" class="no-data">Select a child</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEE -->
+    <div id="screen-fee" class="screen">
+      <div class="child-tabs" id="fee-child-tabs"></div>
+      <div class="fee-summary">
+        <div class="fee-stat"><div class="num" id="fee-total">0</div><div class="lbl">Total Paid</div></div>
+        <div class="fee-stat red"><div class="num" id="fee-unpaid">0</div><div class="lbl">Pending</div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-hdr"><h3>Fee Submission History</h3><span class="rc" id="cnt-fee">0</span></div>
+        <div class="twrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Amount</th><th>Date</th><th>Section</th><th>Status</th></tr></thead>
+            <tbody id="tbl-fee"><tr><td colspan="5" class="no-data">Select a child</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/parent-portal.js"></script>
+</body>
+</html>

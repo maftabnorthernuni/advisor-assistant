@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Advisor Assistant</title>
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/enhance.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-profile">
+    <div class="sb-avatar" id="sb-av">A</div>
+    <div class="sb-name" id="sb-name">Admin</div>
+    <div class="sb-role">Administrator</div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-label">Overview</div>
+    <div class="nav-item active" onclick="showScreen('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+
+    <div class="sb-label">People</div>
+    <div class="nav-item" onclick="showScreen('advisor')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Advisors
+    </div>
+    <div class="nav-item" onclick="showScreen('student')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Students
+    </div>
+    <div class="nav-item" onclick="showScreen('teacher')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M2 20c0-4 4-7 10-7s10 3 10 7"/></svg>
+      Teachers
+    </div>
+    <div class="nav-item" onclick="showScreen('parent')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Parents
+    </div>
+
+    <div class="sb-label">Academic</div>
+    <div class="nav-item" onclick="showScreen('program')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      Programs
+    </div>
+    <div class="nav-item" onclick="showScreen('batch')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      Batches
+    </div>
+    <div class="nav-item" onclick="showScreen('session')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Sessions
+    </div>
+    <div class="nav-item" onclick="showScreen('course')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Courses
+    </div>
+    <div class="nav-item" onclick="showScreen('timetable')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+      Timetable
+    </div>
+    <div class="nav-item" onclick="showScreen('allocation')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 001.95-1.57L23 6H6"/></svg>
+      Course Allocation
+    </div>
+    <div class="nav-item" onclick="showScreen('enrollment')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+      Enrollments
+    </div>
+
+    <div class="sb-label">Records</div>
+    <div class="nav-item" onclick="showScreen('attendance')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Attendance
+    </div>
+    <div class="nav-item" onclick="showScreen('result')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Results
+    </div>
+
+    <div class="sb-label">Finance</div>
+    <div class="nav-item" onclick="showScreen('fee')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Fee Schedule
+    </div>
+    <div class="nav-item" onclick="showScreen('fee-submission')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Fee Submissions
+    </div>
+  </nav>
+
+  <div class="sb-logout">
+    <button class="logout-btn" onclick="doLogout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-av" id="t-av">A</div>
+      <span class="topbar-uname" id="t-uname">Admin</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ░░░ DASHBOARD ░░░ -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="section-heading">Management Portals</div>
+      <div class="portals-grid">
+        <div class="portal-card" onclick="showScreen('advisor')">
+          <div class="portal-icon" style="background:#e6f9f0;"><span>🎓</span></div>
+          <h4>Advisors</h4>
+          <p>Assign & manage academic advisors</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('student')">
+          <div class="portal-icon" style="background:#e8edf8;"><span>👨‍🎓</span></div>
+          <h4>Students</h4>
+          <p>Upload & manage student records</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('teacher')">
+          <div class="portal-icon" style="background:#fff4e6;"><span>👨‍🏫</span></div>
+          <h4>Teachers</h4>
+          <p>Faculty information management</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('parent')">
+          <div class="portal-icon" style="background:#fdeaea;"><span>👨‍👩‍👧</span></div>
+          <h4>Parents</h4>
+          <p>Guardian records & linking</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('program')">
+          <div class="portal-icon" style="background:#f3eeff;"><span>🏫</span></div>
+          <h4>Programs</h4>
+          <p>Degree programs offered</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('batch')">
+          <div class="portal-icon" style="background:#eef4ff;"><span>📦</span></div>
+          <h4>Batches</h4>
+          <p>Manage student batches</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('session')">
+          <div class="portal-icon" style="background:#fffbeb;"><span>🗓️</span></div>
+          <h4>Sessions</h4>
+          <p>Academic sessions (Fall/Spring)</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('course')">
+          <div class="portal-icon" style="background:#e6f9f0;"><span>📘</span></div>
+          <h4>Courses</h4>
+          <p>Course catalog management</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('allocation')">
+          <div class="portal-icon" style="background:#fef2f2;"><span>🧩</span></div>
+          <h4>Course Allocation</h4>
+          <p>Assign courses to faculty</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('enrollment')">
+          <div class="portal-icon" style="background:#e8edf8;"><span>📝</span></div>
+          <h4>Enrollments</h4>
+          <p>Student course enrollments</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('attendance')">
+          <div class="portal-icon" style="background:#e6f9f0;"><span>✅</span></div>
+          <h4>Attendance</h4>
+          <p>Track student attendance</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('result')">
+          <div class="portal-icon" style="background:#f3eeff;"><span>📊</span></div>
+          <h4>Results</h4>
+          <p>Upload student exam results</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('timetable')">
+          <div class="portal-icon" style="background:#fffbeb;"><span>📅</span></div>
+          <h4>Timetable</h4>
+          <p>Class schedule management</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('fee')">
+          <div class="portal-icon" style="background:#fef2f2;"><span>💳</span></div>
+          <h4>Fee Schedule</h4>
+          <p>Define fee structures per program</p>
+        </div>
+        <div class="portal-card" onclick="showScreen('fee-submission')">
+          <div class="portal-icon" style="background:#fdeaea;"><span>🧾</span></div>
+          <h4>Fee Submissions</h4>
+          <p>Track student fee payments</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ ADVISOR ░░░ -->
+    <div id="screen-advisor" class="screen">
+      <div class="card">
+        <div class="card-header">
+          <h3>Upload Advisors (Excel)</h3>
+          <a href="#" onclick="dlTemplate('advisor')" style="font-size:12px;color:var(--green);font-weight:600;">⬇ Template Format</a>
+        </div>
+        <div class="upload-area">
+          <div class="upload-icon">📋</div>
+          <p><strong>Columns:</strong> F_id, reg_no, session</p>
+          <p>Teacher and Student must already exist in the database</p>
+          <input type="file" id="file-advisor" accept=".xlsx,.xls">
+          <label for="file-advisor">
+            <svg style="width:16px;height:16px;stroke:#fff;fill:none;" viewBox="0 0 24 24"><path stroke-width="2" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Choose File
+          </label>
+        </div>
+        <div class="upload-progress" id="prog-advisor">⏳ Uploading...</div>
+        <div class="upload-result" id="res-advisor"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('advisor','advisors/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('advisors/all','tbl-advisor','cnt-advisor',renderAdvisor)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Assigned Advisors</h3>
+          <span class="rec-badge" id="cnt-advisor">0 records</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Advisor ID</th><th>Name</th><th>Batch</th><th>Program</th><th>Section</th><th>Action</th></tr></thead>
+            <tbody id="tbl-advisor"><tr><td colspan="7" class="no-data">No data — Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ STUDENT ░░░ -->
+    <div id="screen-student" class="screen">
+      <div class="card">
+        <div class="card-header">
+          <h3>Upload Students (Excel)</h3>
+        </div>
+        <div class="upload-area">
+          <div class="upload-icon">👨‍🎓</div>
+          <p><strong>Columns:</strong> reg_no, username, contact_no, batch, program, section, f_cnic, email, password, role</p>
+          <input type="file" id="file-student" accept=".xlsx,.xls">
+          <label for="file-student">
+            <svg style="width:16px;height:16px;stroke:#fff;fill:none;" viewBox="0 0 24 24"><path stroke-width="2" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            Choose File
+          </label>
+        </div>
+        <div class="upload-progress" id="prog-student">⏳ Uploading...</div>
+        <div class="upload-result" id="res-student"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="uploadFile('student','students/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadStudents()">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>All Students</h3>
+          <span class="rec-badge" id="cnt-student">0 records</span>
+        </div>
+        <div class="search-bar">
+          <input class="search-input" id="search-student" placeholder="Search by name, reg no, batch..." oninput="filterTable('tbl-student','search-student')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Reg No</th><th>Name</th><th>Batch</th><th>Program</th><th>Section</th><th>Contact</th><th>Action</th></tr></thead>
+            <tbody id="tbl-student"><tr><td colspan="8" class="no-data">Loading data...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ TEACHER ░░░ -->
+    <div id="screen-teacher" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Teachers (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">👨‍🏫</div>
+          <p><strong>Columns:</strong> F_id, username, Designation, Department, email, password, contact, role</p>
+          <input type="file" id="file-teacher" accept=".xlsx,.xls">
+          <label for="file-teacher">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-teacher">⏳ Uploading...</div>
+        <div class="upload-result" id="res-teacher"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('teacher','teachers/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('teachers/all','tbl-teacher','cnt-teacher',renderTeacher)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Teachers</h3><span class="rec-badge" id="cnt-teacher">0</span></div>
+        <div class="search-bar">
+          <input class="search-input" id="search-teacher" placeholder="Search by name, F_id..." oninput="filterTable('tbl-teacher','search-teacher')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>F_id</th><th>Name</th><th>Designation</th><th>Department</th><th>Action</th></tr></thead>
+            <tbody id="tbl-teacher"><tr><td colspan="6" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ PARENT ░░░ -->
+    <div id="screen-parent" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Parents (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">👪</div>
+          <p><strong>Columns:</strong> cnic, username, contact_no, address, email, password, role</p>
+          <input type="file" id="file-parent" accept=".xlsx,.xls">
+          <label for="file-parent">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-parent">⏳ Uploading...</div>
+        <div class="upload-result" id="res-parent"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('parent','parents/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('parents/all','tbl-parent','cnt-parent',renderParent)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Parents</h3><span class="rec-badge" id="cnt-parent">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>CNIC</th><th>Name</th><th>Contact</th><th>Address</th><th>Action</th></tr></thead>
+            <tbody id="tbl-parent"><tr><td colspan="6" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ PROGRAM ░░░ -->
+    <div id="screen-program" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Add Program</h3></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Program Name</label>
+          
+            <input class="form-control" id="prog-name" placeholder="e.g. BSCS">
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <input class="form-control" id="prog-dept" placeholder="e.g. Computer Science">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addProgram()">Add Program</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Programs</h3><span class="rec-badge" id="cnt-program">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Program Name</th><th>Department</th><th>Action</th></tr></thead>
+            <tbody id="tbl-program"><tr><td colspan="4" class="no-data">No programs found</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- ░░░ BATCH ░░░ -->
+    <div id="screen-batch" class="screen">
+      <div class="bm-card">
+        <div class="bm-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="bm-title">Batch Management</div>
+        <div class="bm-sub">Add or update university batches</div>
+        <input class="bm-input" id="batch-input" placeholder="Enter Batch (e.g. 2022-2026)">
+        <button class="bm-btn" onclick="addBatch()">Save Batch</button>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Batch Records</h3><span class="rec-badge" id="cnt-batch">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Start Year</th><th>End Year</th><th>Action</th></tr></thead>
+            <tbody id="tbl-batch"><tr><td colspan="4" class="no-data">No batches found</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ SESSION ░░░ -->
+    <div id="screen-session" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Add Session</h3></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Session Name</label>
+            <input class="form-control" id="sess-name" placeholder="e.g. Fall 2026">
+          </div>
+          <div class="form-group">
+            <label>Start Date</label>
+            <input class="form-control" id="sess-start" type="date">
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input class="form-control" id="sess-end" type="date">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addSession()">Add Session</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Sessions</h3><span class="rec-badge" id="cnt-session">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Session Name</th><th>Start Date</th><th>End Date</th><th>Action</th></tr></thead>
+            <tbody id="tbl-session"><tr><td colspan="5" class="no-data">No sessions found</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ COURSE ░░░ -->
+    <div id="screen-course" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Courses (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">📚</div>
+          <p><strong>Columns:</strong> Course Code, Course Title, Credit Hours, Program</p>
+          <input type="file" id="file-course" accept=".xlsx,.xls">
+          <label for="file-course">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-course">⏳ Uploading...</div>
+        <div class="upload-result" id="res-course"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('course','courses/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('courses','tbl-course','cnt-course',renderCourse)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Courses</h3><span class="rec-badge" id="cnt-course">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Code</th><th>Title</th><th>Credit Hrs</th><th>Program</th><th>Action</th></tr></thead>
+            <tbody id="tbl-course"><tr><td colspan="6" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ TIMETABLE ░░░ -->
+    <div id="screen-timetable" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Timetable (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">📅</div>
+          <p><strong>Columns:</strong> semester, section, day_of_week, subject, teacher, room, start_time, end_time</p>
+          <input type="file" id="file-timetable" accept=".xlsx,.xls">
+          <label for="file-timetable">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-timetable">⏳ Uploading...</div>
+        <div class="upload-result" id="res-timetable"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('timetable','timetable/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('timetable','tbl-timetable','cnt-timetable',renderTimetable)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Timetable</h3><span class="rec-badge" id="cnt-timetable">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Semester</th><th>Section</th><th>Day</th><th>Subject</th><th>Teacher</th><th>Room</th><th>Time</th><th>Action</th></tr></thead>
+            <tbody id="tbl-timetable"><tr><td colspan="9" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ COURSE ALLOCATION ░░░ -->
+    <div id="screen-allocation" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Course Allocation (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">🗂️</div>
+          <p><strong>Columns:</strong> Batch, Section, Teacher Name, Course, Program, Session</p>
+          <input type="file" id="file-allocation" accept=".xlsx,.xls">
+          <label for="file-allocation">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-allocation">⏳ Uploading...</div>
+        <div class="upload-result" id="res-allocation"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('allocation','allocation/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('allocation','tbl-allocation','cnt-allocation',renderAllocation)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Allocations</h3><span class="rec-badge" id="cnt-allocation">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Batch</th><th>Section</th><th>Teacher</th><th>Subject</th><th>Program</th><th>Session</th><th>Action</th></tr></thead>
+            <tbody id="tbl-allocation"><tr><td colspan="8" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ ENROLLMENT ░░░ -->
+    <div id="screen-enrollment" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Enrollments (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">📝</div>
+          <p><strong>Columns:</strong> Reg.No, Name, Courses, Enroll Date, Status, Section, Batch</p>
+          <input type="file" id="file-enrollment" accept=".xlsx,.xls">
+          <label for="file-enrollment">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-enrollment">⏳ Uploading...</div>
+        <div class="upload-result" id="res-enrollment"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('enrollment','enrollments/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('enrollments','tbl-enrollment','cnt-enrollment',renderEnrollment)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Enrollments</h3><span class="rec-badge" id="cnt-enrollment">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Reg No</th><th>Name</th><th>Courses</th><th>Section</th><th>Batch</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="tbl-enrollment"><tr><td colspan="8" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ ATTENDANCE ░░░ -->
+    <div id="screen-attendance" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Attendance (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">✅</div>
+          <p><strong>Columns:</strong> Reg_No, Std name, Teacher Name, Subject name, status, date</p>
+          <input type="file" id="file-attendance" accept=".xlsx,.xls">
+          <label for="file-attendance">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-attendance">⏳ Uploading...</div>
+        <div class="upload-result" id="res-attendance"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('attendance','attendance/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('attendance','tbl-attendance','cnt-attendance',renderAttendance)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Attendance</h3><span class="rec-badge" id="cnt-attendance">0</span></div>
+        <div class="search-bar">
+          <input class="search-input" id="search-attendance" placeholder="Search by reg no, student name..." oninput="filterTable('tbl-attendance','search-attendance')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Reg No</th><th>Student</th><th>Teacher</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="tbl-attendance"><tr><td colspan="8" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ RESULT ░░░ -->
+    <div id="screen-result" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Results (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">📊</div>
+          <p><strong>Columns:</strong> Reg_No, Student Name, Section, Program, Subject, Grade, GPA, CGPA</p>
+          <input type="file" id="file-result" accept=".xlsx,.xls">
+          <label for="file-result">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-result">⏳ Uploading...</div>
+        <div class="upload-result" id="res-result"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('result','results/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('results/all','tbl-result','cnt-result',renderResult)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Results</h3><span class="rec-badge" id="cnt-result">0</span></div>
+        <div class="search-bar">
+          <input class="search-input" id="search-result" placeholder="Search by reg no, student name..." oninput="filterTable('tbl-result','search-result')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Reg No</th><th>Name</th><th>Section</th><th>Program</th><th>Course</th><th>Grade</th><th>GPA</th><th>CGPA</th><th>Action</th></tr></thead>
+            <tbody id="tbl-result"><tr><td colspan="10" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ FEE SCHEDULE ░░░ -->
+    <div id="screen-fee" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Add Fee Schedule</h3></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Amount (Rs.)</label>
+            <input class="form-control" id="fee-amount" type="number" placeholder="e.g. 25000">
+          </div>
+          <div class="form-group">
+            <label>Installment No</label>
+            <select class="form-control" id="fee-inst">
+              <option value="">-- Select Installment --</option>
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+              <option value="4th">4th</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Semester</label>
+            <select class="form-control" id="fee-sem">
+              <option value="">-- Select Semester --</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Last Date</label>
+            <input class="form-control" id="fee-date" type="date">
+          </div>
+          <div class="form-group">
+            <label>Program ID</label>
+            <select class="form-control" id="fee-program"><option value="">-- Select Program --</option></select>
+          </div>
+          <div class="form-group">
+            <label>Session ID</label>
+            <select class="form-control" id="fee-session"><option value="">-- Select Session --</option></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="addFeeSchedule()">Save Fee Schedule</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Fee Schedules</h3><span class="rec-badge" id="cnt-fee">0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Semester</th><th>Installment</th><th>Amount</th><th>Last Date</th><th>Program</th><th>Action</th></tr></thead>
+            <tbody id="tbl-fee"><tr><td colspan="7" class="no-data">No schedule found</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ FEE SUBMISSION ░░░ -->
+    <div id="screen-fee-submission" class="screen">
+      <div class="card">
+        <div class="card-header"><h3>Upload Fee Submissions (Excel)</h3></div>
+        <div class="upload-area">
+          <div class="upload-icon">💸</div>
+          <p><strong>Columns:</strong> reg_no, username, Amount, Submission Date, contact_no, Status, batch, section, program</p>
+          <input type="file" id="file-fee-submission" accept=".xlsx,.xls">
+          <label for="file-fee-submission">Choose File</label>
+        </div>
+        <div class="upload-progress" id="prog-fee-submission">⏳ Uploading...</div>
+        <div class="upload-result" id="res-fee-submission"></div>
+        <div style="padding:0 20px 16px;display:flex;gap:10px;">
+          <button class="btn btn-primary" onclick="uploadFile('fee-submission','feeSubmissions/upload-excel')">Upload Excel</button>
+          <button class="btn btn-outline" onclick="loadTable('feeSubmissions/all','tbl-fee-submission','cnt-fee-submission',renderFeeSubmission)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>All Fee Submissions</h3><span class="rec-badge" id="cnt-fee-submission">0</span></div>
+        <div class="search-bar">
+          <input class="search-input" id="search-fee-submission" placeholder="Search by reg no, name, batch..." oninput="filterTable('tbl-fee-submission','search-fee-submission')">
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Reg No</th><th>Name</th><th>Amount</th><th>Date</th><th>Batch</th><th>Section</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="tbl-fee-submission"><tr><td colspan="9" class="no-data">Upload Excel</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Generic Edit Modal -->
+<div class="modal-overlay" id="edit-modal-overlay">
+  <div class="modal">
+    <h3 id="edit-modal-title">Edit Record</h3>
+    <div id="edit-modal-fields"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEditModal()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

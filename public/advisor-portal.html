@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advisor Assistant</title>
+    <link rel="stylesheet" href="css/advisor-portal.css">
+    <link rel="stylesheet" href="css/enhance.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-profile">
+        <div class="profile-avatar" id="sidebar-avatar">A</div>
+        <p class="profile-name" id="sidebar-name">Advisor</p>
+        <p class="profile-role">Teacher &amp; Advisor</p>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-item-home active" id="nav-home" onclick="showAdv('home')">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+        </div>
+        <div class="nav-section-header open" id="sec-teacher" onclick="toggleSection('teacher')">
+            <span>As a Teacher</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="nav-group open" id="grp-teacher">
+            <div class="nav-item" onclick="showAdv('teacherMeeting')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Meeting Schedule
+            </div>
+            <div class="nav-item" onclick="showAdv('teacherComplaint')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Submit Complaint
+            </div>
+        </div>
+        <div class="nav-section-header open" id="sec-advisor" onclick="toggleSection('advisor')">
+            <span>As an Advisor</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="nav-group open" id="grp-advisor">
+            <div class="nav-item" onclick="showAdv('meeting')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Meeting Schedule
+            </div>
+            <div class="nav-item" onclick="showAdv('complaint')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                Submit Complaint
+            </div>
+            <div class="nav-item" onclick="showAdv('students')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                View Student
+            </div>
+            <div class="nav-item" onclick="showAdv('fee-structure')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Fee Structure
+            </div>
+            <div class="nav-item" onclick="showAdv('fee-submission')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Fee Submission
+            </div>
+            <div class="nav-item" onclick="showAdv('results')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Result View
+            </div>
+            <div class="nav-item" onclick="showAdv('attendance')">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                View Attendance
+            </div>
+        </div>
+    </nav>
+    <div class="sidebar-logout">
+        <button class="logout-btn" onclick="doLogout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            LogOut
+        </button>
+    </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+<!-- MAIN -->
+<div class="main-area">
+    <header class="topbar">
+        <div style="display:flex;align-items:center;">
+          <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title" id="topbar-title">Home</span>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-avatar" id="topbar-avatar">A</div>
+            <span class="topbar-username" id="topbar-username">Advisor</span>
+        </div>
+    </header>
+
+    <div class="content-area">
+
+        <!-- HOME -->
+        <div id="screen-home" class="screen active">
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+                    <div><p class="stat-label">New Alerts</p><h2 class="stat-num" id="home-alerts">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <div><p class="stat-label">Pending</p><h2 class="stat-num" id="home-pending">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <div><p class="stat-label">Approved</p><h2 class="stat-num" id="home-approved">0</h2></div>
+                </div>
+            </div>
+            <div class="tab-bar">
+                <button class="tab-btn active" id="tab-adv-meetings" onclick="switchTab('adv-meetings')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Advisor Meetings
+                </button>
+                <button class="tab-btn" id="tab-adv-complaints" onclick="switchTab('adv-complaints')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    Advisor Complaints
+                </button>
+            </div>
+            <div id="tabcontent-adv-meetings" class="tab-content active">
+                <div id="home-meetings-list"><p style="color:#b0b8cc;font-size:14px;">Loading...</p></div>
+            </div>
+            <div id="tabcontent-adv-complaints" class="tab-content">
+                <div id="home-complaints-list"><p style="color:#b0b8cc;font-size:14px;">Loading...</p></div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════
+             MEETING SCHEDULE (2 sub-screens)
+        ══════════════════════════════ -->
+        <!-- ══════════════════════════════
+             AS A TEACHER — MEETING SCHEDULE (Advisor-only recipient)
+        ══════════════════════════════ -->
+        <div id="screen-teacherMeeting" class="screen">
+            <div class="ms-page">
+                <h2 class="ms-heading">Send Meeting Request</h2>
+                <p class="ms-sub">As a Teacher, you can only request a meeting with an Advisor.</p>
+
+                <div class="ms-card">
+                    <!-- Recipient (Advisor only) -->
+                    <div class="ms-field">
+                        <div class="ms-field-label">Send Meeting Request To (Advisor)</div>
+                        <div class="cp-select-wrap">
+                            <div class="cp-select-left">
+                                <div class="cp-select-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+                                <div class="cp-select-value placeholder" id="tch-ms-recipient-display">Select Advisor</div>
+                            </div>
+                            <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            <select id="tch-ms-recipient" class="cp-native-select" onchange="updateTchMsRecipientDisplay()"></select>
+                        </div>
+                    </div>
+
+                    <!-- Agenda -->
+                    <div class="ms-field">
+                        <div class="ms-field-label">Meeting Agenda Discourse</div>
+                        <textarea id="tch-ms-agenda" class="ms-textarea" placeholder="Type out meeting objective briefs..."></textarea>
+                    </div>
+
+                    <!-- Meeting Date -->
+                    <div class="ms-row-field" onclick="document.getElementById('tch-ms-date-input').showPicker ? document.getElementById('tch-ms-date-input').showPicker() : document.getElementById('tch-ms-date-input').click()">
+                        <div class="ms-row-left">
+                            <div class="ms-row-icon blue">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div>
+                                <div class="ms-row-label">Meeting Date</div>
+                                <div class="ms-row-value placeholder" id="tch-ms-date-display">Select Target Date Window</div>
+                            </div>
+                        </div>
+                        <div class="ms-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+                        <input type="date" id="tch-ms-date-input" class="ms-hidden-input" onchange="updateTchMsDate()">
+                    </div>
+
+                    <!-- Start Time + Slot Buffer -->
+                    <div class="ms-row-2col">
+                        <div class="ms-col-field" onclick="document.getElementById('tch-ms-time-input').showPicker ? document.getElementById('tch-ms-time-input').showPicker() : document.getElementById('tch-ms-time-input').click()">
+                            <div class="ms-row-icon orange">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <div class="ms-row-label">Start Time</div>
+                                <div class="ms-row-value placeholder" id="tch-ms-time-display">Select</div>
+                            </div>
+                            <input type="time" id="tch-ms-time-input" class="ms-hidden-input" onchange="updateTchMsTime()">
+                        </div>
+                        <div class="ms-col-field">
+                            <div class="ms-row-icon blue">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                            </div>
+                            <div>
+                                <div class="ms-row-label">Slot Buffer</div>
+                                <div class="ms-row-value">15 Mins Step</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="ms-btn" id="tch-ms-submit-btn" onclick="submitAsTeacherMeeting()">
+                    Schedule Meeting
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+
+                <div class="table-card" style="margin-top:24px;">
+                    <div class="table-card-header">
+                        <h3>Meeting Requests</h3>
+                        <span class="rec-badge" id="tch-meet-count">0 records</span>
+                    </div>
+                    <div class="t-wrap">
+                        <table class="adv-tbl">
+                            <thead><tr><th>#</th><th>With</th><th>Description</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                            <tbody id="tch-meet-table-body"><tr><td colspan="6" class="no-data">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════
+             AS A TEACHER — SUBMIT COMPLAINT (Advisor-only recipient)
+        ══════════════════════════════ -->
+        <div id="screen-teacherComplaint" class="screen">
+            <div class="cp-page">
+                <h2 class="cp-heading">Submit your Complaint</h2>
+                <p class="cp-sub">As a Teacher, complaints can only be sent to an Advisor.</p>
+
+                <div class="cp-card">
+                    <!-- Recipient (Advisor only) -->
+                    <div class="cp-field">
+                        <div class="cp-field-label">Send Complaint To (Advisor)</div>
+                        <div class="cp-select-wrap">
+                            <div class="cp-select-left">
+                                <div class="cp-select-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+                                <div class="cp-select-value placeholder" id="tch-cf-recipient-display">Select Advisor</div>
+                            </div>
+                            <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            <select id="tch-cf-recipient" class="cp-native-select" onchange="updateTchCfRecipientDisplay()"></select>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="cp-field">
+                        <div class="cp-field-label">Incident Classification</div>
+                        <div class="cp-select-wrap">
+                            <div class="cp-select-left">
+                                <div class="cp-select-icon">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                </div>
+                                <div class="cp-select-value" id="tch-cf-cat-display">Academic</div>
+                            </div>
+                            <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                            <select id="tch-cf-category" class="cp-native-select" onchange="updateTchCfCatDisplay()">
+                                <option value="Academic" selected>Academic</option>
+                                <option value="Administrative">Administrative</option>
+                                <option value="Behavior">Behavior</option>
+                                <option value="Fee">Fee</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="cp-field">
+                        <div class="cp-field-label">Detailed Narrative Description</div>
+                        <textarea id="tch-cf-desc" class="cp-textarea" placeholder="State facts regarding your concern..."></textarea>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="cp-date-row" onclick="document.getElementById('tch-cf-date').showPicker ? document.getElementById('tch-cf-date').showPicker() : document.getElementById('tch-cf-date').click()">
+                        <div class="cp-date-left">
+                            <div class="cp-date-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="cp-date-value" id="tch-cf-date-display">Choose Timeline Frame</div>
+                        </div>
+                        <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+                        <input type="date" id="tch-cf-date" class="cp-hidden-date" onchange="updateTchCfDate()">
+                    </div>
+                </div>
+
+                <button class="cp-submit-btn" id="tch-cf-submit-btn" onclick="submitAsTeacherComplaint()">
+                    Submit Complaint
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+
+                <div class="table-card" style="margin-top:20px;">
+                    <div class="table-card-header">
+                        <h3>Complaints</h3>
+                        <span class="rec-badge" id="tch-comp-count">0 records</span>
+                    </div>
+                    <div class="t-wrap">
+                        <table class="adv-tbl">
+                            <thead><tr><th>#</th><th>With</th><th>Category</th><th>Description</th><th>Date</th><th>Action</th></tr></thead>
+                            <tbody id="tch-comp-table-body"><tr><td colspan="6" class="no-data">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-meeting" class="screen">
+
+            <!-- Step 1: Form -->
+            <div id="meet-step1">
+                <div class="ms-page">
+                    <h2 class="ms-heading">Create New Schedule</h2>
+                    <p class="ms-sub">Setup automated slots with workspace clusters instantly.</p>
+
+                    <div class="ms-card">
+                        <!-- Agenda -->
+                        <div class="ms-field">
+                            <div class="ms-field-label">Meeting Agenda Discourse</div>
+                            <textarea id="ms-agenda" class="ms-textarea" placeholder="Type out meeting objective briefs..."></textarea>
+                        </div>
+
+                        <!-- Meeting Date -->
+                        <div class="ms-row-field" onclick="document.getElementById('ms-date-input').showPicker ? document.getElementById('ms-date-input').showPicker() : document.getElementById('ms-date-input').click()">
+                            <div class="ms-row-left">
+                                <div class="ms-row-icon blue">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <div>
+                                    <div class="ms-row-label">Meeting Date</div>
+                                    <div class="ms-row-value placeholder" id="ms-date-display">Select Target Date Window</div>
+                                </div>
+                            </div>
+                            <div class="ms-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+                            <input type="date" id="ms-date-input" class="ms-hidden-input" onchange="updateDateDisplay()">
+                        </div>
+
+                        <!-- Start Time + Slot Buffer -->
+                        <div class="ms-row-2col">
+                            <div class="ms-col-field" onclick="document.getElementById('ms-time-input').showPicker ? document.getElementById('ms-time-input').showPicker() : document.getElementById('ms-time-input').click()">
+                                <div class="ms-row-icon orange">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div>
+                                    <div class="ms-row-label">Start Time</div>
+                                    <div class="ms-row-value" id="ms-time-display">10:00 AM</div>
+                                </div>
+                                <input type="time" id="ms-time-input" class="ms-hidden-input" value="10:00" onchange="updateTimeDisplay()">
+                            </div>
+                            <div class="ms-col-field">
+                                <div class="ms-row-icon blue">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                                </div>
+                                <div>
+                                    <div class="ms-row-label">Slot Buffer</div>
+                                    <div class="ms-row-value">15 Mins Step</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Meeting Arrow Button -->
+                    <button class="ms-btn" onclick="goToRecipients()">
+                        Schedule Meeting
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+
+                    <!-- Existing meetings table -->
+                    <div class="table-card" style="margin-top:24px;">
+                        <div class="table-card-header">
+                            <h3>All Scheduled Meetings</h3>
+                            <span class="rec-badge" id="meet-count">0 records</span>
+                        </div>
+                        <div class="t-wrap">
+                            <table class="adv-tbl">
+                                <thead><tr><th>#</th><th>With</th><th>Name</th><th>Topic</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody id="meet-table-body"><tr><td colspan="8" class="no-data">No meetings yet</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Select Target Recipients -->
+            <div id="meet-step2" style="display:none;">
+                <div class="rec-page">
+                    <button class="rec-back-btn" onclick="backToMeetForm()">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        Back
+                    </button>
+                    <h2 class="rec-heading">Select Target Recipients</h2>
+
+                    <!-- Tabs: Student / Parent / Teacher -->
+                    <div class="rec-tabs">
+                        <button class="rec-tab active" id="rectab-Student" onclick="switchRecTab('Student')">Student</button>
+                        <button class="rec-tab" id="rectab-Parent" onclick="switchRecTab('Parent')">Parent</button>
+                        <button class="rec-tab" id="rectab-Teacher" onclick="switchRecTab('Teacher')">Teacher</button>
+                    </div>
+
+                    <!-- Manual Entry Form -->
+                    <div class="rec-add-form" id="rec-add-form">
+                        <div class="rec-form-row">
+                            <input type="text" id="rec-input-name" class="rec-form-input" placeholder="Name">
+                            <input type="text" id="rec-input-reg" class="rec-form-input" placeholder="Reg No (e.g. 221-NUN-0077)">
+                            <input type="text" id="rec-input-extra" class="rec-form-input" placeholder="Father Name">
+                            <input type="text" id="rec-input-contact" class="rec-form-input" placeholder="Mobile No">
+                            <button class="rec-add-btn" onclick="addRecipientManually()">+ Add</button>
+                        </div>
+                    </div>
+
+                    <!-- List -->
+                    <div class="rec-list" id="rec-list-container">
+                        <p style="padding:20px;color:#b0b8cc;text-align:center;">No entries yet. Add one above.</p>
+                    </div>
+
+                    <!-- Schedule button -->
+                    <button class="rec-schedule-btn" onclick="submitMeetingFromRecipients()">
+                        Schedule (<span id="rec-selected-count">0</span>)
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════
+             SUBMIT COMPLAINT
+        ══════════════════════════════ -->
+        <div id="screen-complaint" class="screen">
+            <div id="comp-step1">
+                <div class="cp-page">
+                    <h2 class="cp-heading">Submit your Complaint</h2>
+                    <p class="cp-sub">Broadcast corrective feedback actions instantly inside rosters.</p>
+
+                    <div class="cp-card">
+                        <!-- Category -->
+                        <div class="cp-field">
+                            <div class="cp-field-label">Incident Classification</div>
+                            <div class="cp-select-wrap">
+                                <div class="cp-select-left">
+                                    <div class="cp-select-icon">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                    </div>
+                                    <div class="cp-select-value" id="cp-cat-display">Academic</div>
+                                </div>
+                                <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                                <select id="comp-category" class="cp-native-select" onchange="updateCatDisplay()">
+                                    <option value="Academic" selected>Academic</option>
+                                    <option value="Administrative">Administrative</option>
+                                    <option value="Behavior">Behavior</option>
+                                    <option value="Fee">Fee</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="cp-field">
+                            <div class="cp-field-label">Detailed Narrative Description</div>
+                            <textarea id="comp-desc" class="cp-textarea" placeholder="State facts regarding behavioral or system flags..."></textarea>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="cp-date-row" onclick="document.getElementById('comp-date').showPicker ? document.getElementById('comp-date').showPicker() : document.getElementById('comp-date').click()">
+                            <div class="cp-date-left">
+                                <div class="cp-date-icon">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <div class="cp-date-value" id="cp-date-display">Choose Timeline Frame</div>
+                            </div>
+                            <div class="cp-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+                            <input type="date" id="comp-date" class="cp-hidden-date" onchange="updateCpDate()">
+                        </div>
+                    </div>
+
+                    <button class="cp-submit-btn" onclick="goToComplaintRecipients()">
+                        Submit Complaint
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+
+                    <!-- History table -->
+                    <div class="table-card" style="margin-top:20px;">
+                        <div class="table-card-header">
+                            <h3>My Complaints</h3>
+                            <span class="rec-badge" id="comp-count">0 records</span>
+                        </div>
+                        <div class="t-wrap">
+                            <table class="adv-tbl">
+                                <thead><tr><th>#</th><th>Category</th><th>Description</th><th>Date</th><th>Action</th></tr></thead>
+                                <tbody id="comp-table-body"><tr><td colspan="5" class="no-data">No complaints yet</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Select who the complaint goes to -->
+            <div id="comp-step2" style="display:none;">
+                <div class="rec-page">
+                    <button class="rec-back-btn" onclick="backToComplaintForm()">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        Back
+                    </button>
+                    <h2 class="rec-heading">Select Complaint Recipient</h2>
+
+                    <!-- Tabs: Student / Parent / Teacher -->
+                    <div class="rec-tabs">
+                        <button class="rec-tab active" id="crectab-Student" onclick="switchCRecTab('Student')">Student</button>
+                        <button class="rec-tab" id="crectab-Parent" onclick="switchCRecTab('Parent')">Parent</button>
+                        <button class="rec-tab" id="crectab-Teacher" onclick="switchCRecTab('Teacher')">Teacher</button>
+                    </div>
+
+                    <div class="rec-list" id="crec-list-container">
+                        <p style="padding:20px;color:#b0b8cc;text-align:center;">Loading...</p>
+                    </div>
+
+                    <button class="rec-schedule-btn" onclick="submitComplaintFromRecipients()">
+                        Send Complaint (<span id="crec-selected-count">0</span>)
+                        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ══════════════════════════════
+             VIEW STUDENTS
+        ══════════════════════════════ -->
+        <div id="screen-students" class="screen">
+            <div class="vs-bg">
+                <div class="vs-page">
+                    <div class="vs-header">
+                        <div class="vs-heading">My Advised Students</div>
+                        <div class="vs-badge" id="vs-active-badge">0 Active</div>
+                    </div>
+                    <div id="vs-list"><p style="color:#b0b8cc;font-size:14px;text-align:center;padding:20px;">Loading...</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE STRUCTURE -->
+        <div id="screen-fee-structure" class="screen">
+            <div class="fs-page">
+                <div class="fs-filters">
+                    <!-- Session -->
+                    <div class="fs-select-card">
+                        <div class="fs-select-left">
+                            <div class="fs-select-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="fs-select-value placeholder" id="fs-session-display">Select Session</div>
+                        </div>
+                        <div class="fs-chevron-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                        <select id="fs-session" class="fs-native-select" onchange="onFsFilterChange('session')">
+                            <option value="">-- Select Session --</option>
+                        </select>
+                    </div>
+                    <!-- Program -->
+                    <div class="fs-select-card">
+                        <div class="fs-select-left">
+                            <div class="fs-select-icon">
+                                <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+                            </div>
+                            <div class="fs-select-value placeholder" id="fs-program-display">Select Program</div>
+                        </div>
+                        <div class="fs-chevron-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                        <select id="fs-program" class="fs-native-select" onchange="onFsFilterChange('program')">
+                            <option value="">-- Select Program --</option>
+                        </select>
+                    </div>
+                    <!-- Semester -->
+                    <div class="fs-select-card">
+                        <div class="fs-select-left">
+                            <div class="fs-select-icon">
+                                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="10" x2="20" y2="10"/></svg>
+                            </div>
+                            <div class="fs-select-value placeholder" id="fs-semester-display">Select Semester</div>
+                        </div>
+                        <div class="fs-chevron-btn"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+                        <select id="fs-semester" class="fs-native-select" onchange="onFsFilterChange('semester')">
+                            <option value="">-- Select Semester --</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-card-header"><h3>Installments</h3><span class="rec-badge" id="fs-count">0 Total</span></div>
+                    <div class="t-wrap">
+                        <table class="adv-tbl fs-inst-table">
+                            <thead><tr><th>Installment No</th><th>Amount Payable</th><th>Last Date</th></tr></thead>
+                            <tbody id="fs-table-body">
+                                <tr><td colspan="3">
+                                    <div class="fs-empty">
+                                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                        <div class="fs-empty-text">Select session, program &amp; semester above</div>
+                                    </div>
+                                </td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card" id="fs-paid-card" style="margin-top:20px; display:none;">
+                    <div class="table-card-header"><h3>Students Who Have Submitted Fee</h3><span class="rec-badge" id="fs-paid-count">0 records</span></div>
+                    <div class="t-wrap">
+                        <table class="adv-tbl">
+                            <thead><tr><th>Reg No</th><th>Name</th><th>Amount</th><th>Status</th></tr></thead>
+                            <tbody id="fs-paid-table-body"><tr><td colspan="4" class="no-data">No records found</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- FEE SUBMISSION -->
+        <div id="screen-fee-submission" class="screen">
+            <div class="table-card" style="margin-bottom:16px;padding:16px 20px;">
+                <div style="font-size:13px;font-weight:700;color:#1a2340;margin-bottom:10px;">Filter by Fee Status</div>
+                <div style="display:flex;gap:10px;">
+                    <button class="fee-filter-btn active" id="fsub-filter-All" onclick="filterFeeSubmissions('All')">All</button>
+                    <button class="fee-filter-btn" id="fsub-filter-Paid" onclick="filterFeeSubmissions('Paid')">✓ Paid</button>
+                    <button class="fee-filter-btn" id="fsub-filter-Unpaid" onclick="filterFeeSubmissions('Unpaid')">✕ Unpaid</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-card-header"><h3>Fee Submission Records</h3><span class="rec-badge" id="fsub-count">0 records</span></div>
+                <div class="t-wrap">
+                    <table class="adv-tbl">
+                        <thead><tr><th>Reg No</th><th>Name</th><th>Father Name</th><th>Amount</th><th>Status</th></tr></thead>
+                        <tbody id="fsub-table-body"><tr><td colspan="5" class="no-data">No records found</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="screen-results" class="screen">
+            <div class="rs-page">
+                <div class="rs-header">
+                    <div class="rs-heading">Student Results Matrix</div>
+                    <span class="rs-badge" id="res-count">0 Total</span>
+                </div>
+                <div id="res-list"><p style="color:#b0b8cc;font-size:14px;text-align:center;padding:20px;">Loading...</p></div>
+            </div>
+        </div>
+
+        <!-- View Result Modal -->
+        <div id="result-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this) closeResultModal()">
+            <div style="background:#fff;border-radius:14px;max-width:560px;width:92%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,0.2);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                    <h2 style="font-size:18px;font-weight:700;color:#1a2340;margin:0;" id="result-modal-name">Student Result</h2>
+                    <span style="cursor:pointer;font-size:22px;color:#888;line-height:1;" onclick="closeResultModal()">&times;</span>
+                </div>
+                <p style="color:#888;font-size:13px;margin:0 0 16px;" id="result-modal-regno">Reg No: —</p>
+                <div style="display:flex;gap:24px;margin-bottom:16px;">
+                    <div style="background:#fff3e0;border-radius:10px;padding:10px 18px;">
+                        <div style="font-size:11px;color:#e07b00;font-weight:700;">GPA</div>
+                        <div style="font-size:20px;font-weight:700;color:#1a2340;" id="result-modal-gpa">—</div>
+                    </div>
+                    <div style="background:#e6f9f0;border-radius:10px;padding:10px 18px;">
+                        <div style="font-size:11px;color:#1a9e5c;font-weight:700;">CGPA</div>
+                        <div style="font-size:20px;font-weight:700;color:#1a2340;" id="result-modal-cgpa">—</div>
+                    </div>
+                </div>
+                <table class="adv-tbl" style="width:100%;">
+                    <thead><tr><th>Subject</th><th>Section</th><th>Program</th><th>Grade</th></tr></thead>
+                    <tbody id="result-modal-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div id="screen-attendance" class="screen">
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div><p class="stat-label">Total Students</p><h2 class="stat-num" id="att-total-students">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+                    <div><p class="stat-label">Presents</p><h2 class="stat-num" id="att-total-present">0</h2></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                    <div><p class="stat-label">Absents</p><h2 class="stat-num" id="att-total-absent">0</h2></div>
+                </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <h3 class="att-section-heading">Daily Attendance Logs</h3>
+                <span class="rec-badge" id="att-count">0 records</span>
+            </div>
+            <div id="att-log-list"><p style="color:#b0b8cc;font-size:14px;text-align:center;padding:20px;">Loading...</p></div>
+        </div>
+
+        <!-- Advisor Meeting Dossier Modal -->
+        <div id="amd-overlay" class="amd-overlay" onclick="if(event.target===this) closeAmd()">
+            <div class="amd-modal">
+                <div class="amd-header">
+                    <div class="amd-close" onclick="closeAmd()"><svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+                    <div class="amd-status-chip" id="amd-status-chip">● PENDING</div>
+                    <div class="amd-title">Meeting Dossier</div>
+                    <div class="amd-subtitle" id="amd-subtitle">—</div>
+                </div>
+                <div class="amd-body">
+                    <div class="amd-section-label" id="amd-section-label">Meeting Sent To (Student)</div>
+                    <div class="amd-student-card">
+                        <div class="amd-student-av" id="amd-av">S</div>
+                        <div>
+                            <div class="amd-student-name" id="amd-student-name">—</div>
+                            <div class="amd-student-role" id="amd-student-role">—</div>
+                            <div class="amd-student-role" id="amd-student-section">—</div>
+                        </div>
+                    </div>
+
+                    <div class="amd-section-label">Meeting Details</div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon orange"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                        <div><div class="amd-detail-label">Description</div><div class="amd-detail-value" id="amd-desc">—</div></div>
+                    </div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon orange"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                        <div><div class="amd-detail-label">Meeting Date</div><div class="amd-detail-value" id="amd-date">—</div></div>
+                    </div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <div><div class="amd-detail-label">Start Time</div><div class="amd-detail-value" id="amd-time">—</div></div>
+                    </div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg></div>
+                        <div><div class="amd-detail-label">Slot Duration</div><div class="amd-detail-value" id="amd-slot">—</div></div>
+                    </div>
+
+                    <div class="amd-section-label" style="margin-top:18px;" id="amd-reply-label">Student's Reply</div>
+                    <div class="amd-reply-box" id="amd-reply-box">
+                        <svg viewBox="0 0 24 24" stroke-width="2" fill="none"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 01-4 4H4"/></svg>
+                        <span id="amd-reply-text">No reply yet.</span>
+                    </div>
+
+                    <div id="amd-decision-area">
+                        <div class="amd-decision-label">Your Reply (optional)</div>
+                        <textarea id="amd-remark-input" placeholder="Type a remark before approving or rejecting..." style="width:100%; min-height:60px; border:1px solid #ddd; border-radius:8px; padding:10px; font-family:inherit; font-size:13px; box-sizing:border-box; resize:vertical; margin-bottom:14px;"></textarea>
+                        <div class="amd-decision-label">Update Status</div>
+                        <div class="amd-decision-row">
+                            <div class="amd-decision-btn approve" onclick="amdUpdateStatus('Approved')">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg> Approve
+                            </div>
+                            <div class="amd-decision-btn reject" onclick="amdUpdateStatus('Rejected')">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Reject
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advisor Complaint Dossier Modal (view-only) -->
+        <div id="acd-overlay" class="amd-overlay" onclick="if(event.target===this) closeAcd()">
+            <div class="amd-modal">
+                <div class="amd-header">
+                    <div class="amd-close" onclick="closeAcd()"><svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+                    <div class="amd-title">Complaint Dossier</div>
+                    <div class="amd-subtitle" id="acd-subtitle">—</div>
+                </div>
+                <div class="amd-body">
+                    <div class="amd-section-label" id="acd-section-label">Complaint Filed By (Advisor)</div>
+                    <div class="amd-student-card">
+                        <div class="amd-student-av" id="acd-av">S</div>
+                        <div>
+                            <div class="amd-student-name" id="acd-sender-name">—</div>
+                            <div class="amd-student-role" id="acd-sender-role">—</div>
+                            <div class="amd-student-role" id="acd-sender-section">—</div>
+                        </div>
+                    </div>
+
+                    <div class="amd-section-label">Complaint Details</div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon orange"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+                        <div><div class="amd-detail-label">Category</div><div class="amd-detail-value" id="acd-category">—</div></div>
+                    </div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon blue"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                        <div><div class="amd-detail-label">Description</div><div class="amd-detail-value" id="acd-desc">—</div></div>
+                    </div>
+                    <div class="amd-detail-row">
+                        <div class="amd-detail-icon green"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                        <div><div class="amd-detail-label">Date</div><div class="amd-detail-value" id="acd-date">—</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- content-area -->
+</div><!-- main-area -->
+
+<div id="adv-toast"></div>
+<script src="js/advisor.js?v=4"></script>
+</body>
+</html>
