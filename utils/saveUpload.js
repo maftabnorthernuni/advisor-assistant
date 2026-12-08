@@ -16,7 +16,7 @@ function saveUploadCopy(file, category) {
       return null;
     }
 
-    const dir = path.join(__dirname, '..', 'uploads', category);
+    const dir = (process.env.VERCEL ? path.join('/tmp', 'uploads', category) : path.join(__dirname, '..', 'uploads', category));
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
     const safeName = (file.originalname || 'upload.xlsx').replace(/[^a-zA-Z0-9.\-_]/g, '_');

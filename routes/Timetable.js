@@ -6,7 +6,7 @@ const { saveUploadCopy } = require('../utils/saveUpload');
 const { checkTemplate } = require('../utils/excelValidator');
 const Timetable = require('../models/Timetable');
 
-const upload = multer({ dest: 'uploads/' });
+const upload = multer({ dest: process.env.VERCEL ? '/tmp' : 'uploads/' });
 
 // --- Helper Function: Excel Decimal Time ko HH:MM mein convert karne ke liye ---
 function formatExcelTime(excelTime) {
